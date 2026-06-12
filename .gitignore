@@ -1,0 +1,26 @@
+# Rust build artifacts
+/target
+
+# Generated databases
+/names_db
+/names_db_50k
+/names_db_100k
+/names_db_14m
+
+# Generated data files
+/names.csv
+/bench_names_50k.txt
+/bench_names_50k_clean.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Editor & OS
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
