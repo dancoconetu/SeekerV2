@@ -253,6 +253,17 @@ impl Database {
         header.write_u32::<LittleEndian>(0)?; // checksum (TODO)
         header.flush()?;
 
+        // 7. Re-mmap the saved files so search() works immediately
+        self.strings = Some(StringStoreReader::open(&self.path.join("strings.dat"))?);
+        self.ngram = Some(NgramIndexReader::open(
+            &self.path.join("ngram.idx"),
+            &self.path.join("ngram.post"),
+        )?);
+        self.exact = Some(ExactIndexReader::open(&self.path.join("exact.bin"))?);
+        if has_metadata {
+            self.metadata = Some(MetadataStoreReader::open(&self.path.join("metadata.bin"))?);
+        }
+
         self.saved = true;
         info!("Database saved successfully ({}. entries)", num_entries);
         Ok(())
